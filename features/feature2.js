@@ -1,9 +1,17 @@
 // Feature 2
-// Owner: [your name]
-// What this feature does: [one sentence]
-//
-// Write your code below. Only change this file and your own section in index.html.
-// Keep any data (word lists, questions, recipes) inside this file.
+// Owner: [Karen]
+// What this feature does: [Shuffle the questions]
 
-document.getElementById("feature2-content").textContent =
-  "Feature 2 is working. Replace this with your feature.";
+window.ShuffleFeature = {
+  shuffle() {
+    const state = window.AppState;
+    // Fisher-Yates shuffle: each ordering is selected without positional bias.
+    for (let i = state.cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [state.cards[i], state.cards[j]] = [state.cards[j], state.cards[i]];
+    }
+    state.currentIndex = 0;
+    state.isFlipped = false;
+    window.renderCard();
+  }
+};
