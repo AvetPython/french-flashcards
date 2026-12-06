@@ -23,7 +23,7 @@ The application includes:
 
 | Team member | Contribution |
 |---|---|
-| Avet | Flip Cards |
+| Avet(leader) | Flip Cards, Management |
 | Karen | Shuffle Cards |
 | Mark | Known Words |
 | Arsen | Progress & Score |
