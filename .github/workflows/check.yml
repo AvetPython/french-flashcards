@@ -1,0 +1,28 @@
+name: Project check
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Required files exist
+        run: |
+          for f in index.html style.css README.md TESTING.md AI_USAGE.md; do
+            if [ ! -f "$f" ]; then
+              echo "Missing file: $f"
+              exit 1
+            fi
+          done
+          echo "All required files are present"
+
+      - name: Every script in index.html exists
+        run: |
+          for f in $(grep -o 'src="[^"]*\.js"' index.html | sed 's/src="//; s/"$//'); do
+            if [ ! -f "$f" ]; then
+              echo "index.html loads $f, but that file does not exist"
+              exit 1
+            fi
+          done
+          echo "All scripts found"
