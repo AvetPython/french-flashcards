@@ -44,7 +44,10 @@
           <h1 id="topic-title">Animals</h1>
           <p id="topic-description" class="muted">Practise useful vocabulary.</p>
         </div>
-        <div class="deck-count"><strong id="deck-total">20</strong><span>WORDS</span></div>
+        <div class="deck-count">
+          <strong id="deck-total">20</strong>
+          <span>WORDS</span>
+        </div>
       </div>
 
       <div class="study-meta">
@@ -53,7 +56,10 @@
       </div>
 
       <button id="flashcard" class="flashcard" type="button" aria-label="Flip flashcard" aria-pressed="false">
-        <span class="card-topline"><span id="card-topic-label">ANIMALS</span><span id="card-number">01 / 20</span></span>
+        <span class="card-topline">
+          <span id="card-topic-label">ANIMALS</span>
+          <span id="card-number">01 / 20</span>
+        </span>
         <span class="card-prompt" id="card-prompt">Translate into French</span>
         <span class="card-word" id="card-word">Dog</span>
         <span class="card-answer" id="card-answer" aria-live="polite" hidden>Chien</span>
@@ -72,22 +78,38 @@
 
       <section class="progress-panel" aria-label="Learning progress">
         <div class="progress-copy">
-          <div><span class="eyebrow">YOUR PROGRESS</span><strong id="progress-fraction">0 / 20 words known</strong></div>
+          <div>
+            <span class="eyebrow">YOUR PROGRESS</span>
+            <strong id="progress-fraction">0 / 20 words known</strong>
+          </div>
           <strong id="progress-percent" class="progress-percent">0%</strong>
         </div>
-        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
-        <div class="progress-footer"><span>Keep going — every word counts.</span><button id="reset-progress" class="subtle-link" type="button">Reset topic progress</button></div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="progress-footer">
+          <span>Keep going — every word counts.</span>
+          <button id="reset-progress" class="subtle-link" type="button">Reset topic progress</button>
+        </div>
       </section>
     </section>
   </main>
 
-  <footer class="site-footer">Made for curious learners · <span>Bon courage!</span></footer>
+  <footer class="site-footer">
+    Made for curious learners · <span>Bon courage!</span>
+  </footer>
+
+  <!-- Shared application data and state -->
   <script src="js/data.js"></script>
   <script src="js/state.js"></script>
-  <script src="js/flip.js"></script>
-  <script src="js/shuffle.js"></script>
-  <script src="js/known.js"></script>
-  <script src="js/score.js"></script>
+
+  <!-- Four merged team contributions -->
+  <script src="features/feature1.js"></script>
+  <script src="features/feature2.js"></script>
+  <script src="features/feature3.js"></script>
+  <script src="features/feature4.js"></script>
+
+  <!-- Main application controller -->
   <script src="js/app.js"></script>
 </body>
 </html>
