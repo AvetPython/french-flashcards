@@ -1,19 +1,18 @@
-# AI usage
+# AI_USAGE.md
 
-Each team member fills in their own section.
+Document actual AI use by the team. Do not claim tools or prompts that were not used.
 
-## [Name]: [feature]
+For each use, record:
+- Team member
+- AI tool
+- Prompt or task given to the tool
+- What output was used
+- What the student checked, changed, or corrected
 
-- **Tools used:** [e.g. ChatGPT, Claude, Copilot]
-- **What I used it for:** [e.g. writing the first version of the shuffle function]
-- **A prompt that mattered:** [copy one important prompt]
-- **What I had to correct or check:** [what was wrong, missing or unclear in the AI's answer, and how you found out]
-- **Can I explain my code?** [one or two sentences, in your own words, about how your feature works]
+## Record
 
-## [Name]: [feature]
+| Team member | Tool | Prompt / task | What we checked or changed |
+|---|---|---|---|
+| Add name | Add tool | Add actual prompt | Add actual verification |
 
-- **Tools used:**
-- **What I used it for:**
-- **A prompt that mattered:**
-- **What I had to correct or check:**
-- **Can I explain my code?**
+AI-generated code must be reviewed, tested, and understood by the team member responsible for it.
