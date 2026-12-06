@@ -1,9 +1,16 @@
 // Feature 1
-// Owner: [your name]
-// What this feature does: [one sentence]
+// Owner: [Avet]
+// What this feature does: [flips the cards]
 //
-// Write your code below. Only change this file and your own section in index.html.
-// Keep any data (word lists, questions, recipes) inside this file.
+// Avet's feature: reveal and hide the French translation.
+window.FlipFeature = {
+  toggle() {
+    const state = window.AppState;
+    state.isFlipped = !state.isFlipped;
+    window.renderCard();
+  },
+  reset() {
+    window.AppState.isFlipped = false;
+  }
+};
 
-document.getElementById("feature1-content").textContent =
-  "Feature 1 is working. Replace this with your feature.";
