@@ -1,9 +1,17 @@
-// Feature 3
-// Owner: [your name]
-// What this feature does: [one sentence]
-//
-// Write your code below. Only change this file and your own section in index.html.
-// Keep any data (word lists, questions, recipes) inside this file.
-
-document.getElementById("feature3-content").textContent =
-  "Feature 3 is working. Replace this with your feature.";
+// Mark's feature: track known words by unique card ID.
+window.KnownFeature = {
+  isKnown(card) {
+    return window.AppState.knownWords.has(card.id);
+  },
+  markCurrent() {
+    const state = window.AppState;
+    const card = state.cards[state.currentIndex];
+    if (!card) return;
+    state.knownWords.add(card.id); // Set prevents duplicate counting.
+    window.renderCard();
+  },
+  resetCurrentTopic() {
+    window.AppState.knownWords.clear();
+    window.renderCard();
+  }
+};
