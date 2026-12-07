@@ -1,28 +1,129 @@
-name: Project check
-on: [push, pull_request]
+
+name: Project Quality Check
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+      - "fix/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-check-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  check:
+  quality-check:
+    name: Validate French Flashcards App
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
-      - name: Required files exist
+      - name: Check required project files
         run: |
-          for f in index.html style.css README.md TESTING.md AI_USAGE.md; do
-            if [ ! -f "$f" ]; then
-              echo "Missing file: $f"
+          files=(
+            "index.html"
+            "style.css"
+            "README.md"
+            "TESTING.md"
+            "AI_USAGE.md"
+          )
+
+          for file in "${files[@]}"; do
+            if [ ! -s "$file" ]; then
+              echo "::error::Missing or empty file: $file"
+              exit 1
+            fi
+            echo "PASS: $file exists"
+          done
+
+      - name: Validate HTML and local assets
+        run: |
+          python3 <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+
+          root = Path(".").resolve()
+          html_file = root / "index.html"
+          source = html_file.read_text(encoding="utf-8")
+
+          class ProjectParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.assets = []
+                  self.title_found = False
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+
+                  if tag == "title":
+                      self.title_found = True
+
+                  if tag == "script" and attrs.get("src"):
+                      self.assets.append(attrs["src"])
+
+                  if tag == "link":
+                      rel = attrs.get("rel", "").lower().split()
+                      if "stylesheet" in rel and attrs.get("href"):
+                          self.assets.append(attrs["href"])
+
+                  if tag == "img" and attrs.get("src"):
+                      self.assets.append(attrs["src"])
+
+          parser = ProjectParser()
+          parser.feed(source)
+          parser.close()
+
+          if "<!doctype html>" not in source.lower():
+              raise SystemExit("FAIL: HTML5 doctype is missing")
+
+          if not parser.title_found:
+              raise SystemExit("FAIL: HTML title is missing")
+
+          for asset in parser.assets:
+              if asset.startswith(("http://", "https://", "data:", "//")):
+                  continue
+
+              path = unquote(urlsplit(asset).path)
+
+              if not path:
+                  continue
+
+              target = (root / path.lstrip("/")).resolve()
+
+              if not target.is_relative_to(root):
+                  raise SystemExit(f"FAIL: Invalid asset path: {asset}")
+
+              if not target.is_file():
+                  raise SystemExit(f"FAIL: Missing asset: {asset}")
+
+              print(f"PASS: {asset}")
+
+          print("PASS: HTML structure and local assets")
+          PY
+
+      - name: Check project documentation
+        run: |
+          echo "Checking project documentation..."
+
+          for file in README.md TESTING.md AI_USAGE.md; do
+            if [ ! -s "$file" ]; then
+              echo "::error::Documentation missing: $file"
               exit 1
             fi
           done
-          echo "All required files are present"
 
-      - name: Every script in index.html exists
-        run: |
-          for f in $(grep -o 'src="[^"]*\.js"' index.html | sed 's/src="//; s/"$//'); do
-            if [ ! -f "$f" ]; then
-              echo "index.html loads $f, but that file does not exist"
-              exit 1
-            fi
-          done
-          echo "All scripts found"
+          echo "PASS: All documentation files are present"
+
+      - name: Final result
+        run: echo "All project quality checks passed!"
