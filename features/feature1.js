@@ -1,16 +1,13 @@
 // Feature 1
-// Owner: [Avet]
-// What this feature does: [flips the cards]
-//
-// Avet's feature: reveal and hide the French translation.
+// Avet's original feature, retained: reveal and hide the flashcard answer.
 window.FlipFeature = {
   toggle() {
     const state = window.AppState;
     state.isFlipped = !state.isFlipped;
-    window.renderCard();
+    if (state.isFlipped) state.shownAt = state.shownAt || Date.now();
+    window.AppUI.renderCard();
   },
   reset() {
     window.AppState.isFlipped = false;
   }
 };
-

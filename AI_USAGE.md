@@ -1,6 +1,5 @@
 # AI_USAGE.md
 
-
 Each team member used AI as a support tool during the development of the French Flashcards application. AI assistance was used for understanding code, improving functionality, debugging, and documenting the project. All generated or suggested code was reviewed and tested by the team.
 
 ## Avet — Flip Cards
@@ -34,3 +33,9 @@ Each team member used AI as a support tool during the development of the French 
 - **A prompt that mattered:** "Help me calculate the percentage of known flashcards and display the result using JavaScript."
 - **What I had to correct or check:** I checked that the percentage is calculated correctly, that the progress bar changes when a word is marked as known, and that the display updates when changing topics.
 - **Can I explain my code?** Yes. My feature calculates the percentage of known words by dividing the number of known words by the total number of cards and multiplying the result by 100.
+
+## Upgrade addendum — UFAR edition
+
+ChatGPT was also used as a development assistant for the expanded UFAR edition. Assistance covered the plain-JavaScript UI redesign, dataset structuring and enrichment, the local spaced-review scheduler, speech synthesis and optional recording workflow, accessibility-oriented labels, documentation and the no-dependency validation script.
+
+The generated vocabulary and example content should be reviewed by a French-language teacher before being used as a formal assessment resource. Browser speech output is supplied by the learner's own browser/operating system and was not generated or uploaded by the application. The team remains responsible for testing the application on its target browsers and checking the vocabulary entries.
