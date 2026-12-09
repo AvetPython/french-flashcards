@@ -369,4 +369,3 @@ document.addEventListener("DOMContentLoaded", () => {
   const counts = Object.values(window.TOPICS).map(topic => topic.cards.length);
   console.info(`UFAR French Flashcards ready: ${counts.length} topics, ${counts.reduce((a, b) => a + b, 0)} cards; per-topic counts: ${counts.join(", ")}`);
 });
-
