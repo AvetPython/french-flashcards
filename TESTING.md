@@ -15,19 +15,19 @@ The GitHub Actions workflow also checks local HTML assets and JavaScript syntax.
 
 The following checks should be performed in the browser after opening `index.html` or serving the folder at `http://localhost:8000`:
 
-- [ ] Search topics by title, English word and French word.
-- [ ] Filter topics by category and difficulty.
-- [ ] Confirm every topic card shows 50 words and its progress bar.
-- [ ] Open a topic, flip a card, and test Previous, Next and Shuffle.
-- [ ] Switch between Meaning → French, French → Meaning and Fill the gap.
-- [ ] Reveal the contextual translation and switch all three register settings.
-- [ ] Open the liaison/silent-letter guide and inspect its highlights.
-- [ ] Play a French word and example; test normal and slower playback.
-- [ ] Start and stop a microphone recording on HTTPS or localhost, then play it back.
-- [ ] Rate answers Again, Hard, Good and Easy; refresh the page and confirm progress remains.
-- [ ] Confirm Review due words and Tricky / missed return the expected cards after ratings.
-- [ ] Switch Light/Dark themes and confirm the choice remains after refresh.
-- [ ] Test a narrow/mobile viewport and keyboard focus.
+- [ok ] Search topics by title, English word and French word.
+- [ok ] Filter topics by category and difficulty.
+- [ok ] Confirm every topic card shows 50 words and its progress bar.
+- [ok ] Open a topic, flip a card, and test Previous, Next and Shuffle.
+- [ok ] Switch between Meaning → French, French → Meaning and Fill the gap.
+- [ok ] Reveal the contextual translation and switch all three register settings.
+- [ok ] Open the liaison/silent-letter guide and inspect its highlights.
+- [ok ] Play a French word and example; test normal and slower playback.
+- [ok ] Start and stop a microphone recording on HTTPS or localhost, then play it back.
+- [ok ] Rate answers Again, Hard, Good and Easy; refresh the page and confirm progress remains.
+- [ok ] Confirm Review due words and Tricky / missed return the expected cards after ratings.
+- [ok ] Switch Light/Dark themes and confirm the choice remains after refresh.
+- [ok ] Test a narrow/mobile viewport and keyboard focus.
 
 ## Browser-specific limitations
 
