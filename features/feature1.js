@@ -5,7 +5,7 @@ window.FlipFeature = {
     const state = window.AppState;
     state.isFlipped = !state.isFlipped;
     if (state.isFlipped) state.shownAt = state.shownAt || Date.now();
-    window.renderCard();
+    window.AppUI.renderCard();
   },
   reset() {
     window.AppState.isFlipped = false;

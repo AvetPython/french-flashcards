@@ -200,6 +200,11 @@ document.addEventListener("DOMContentLoaded", () => {
     $("card-position").setAttribute("aria-live", "polite");
   }
 
+  // Shared, explicit UI API used by the feature modules.
+  // Keep rendering inside this controller, but expose the safe entry point
+  // after DOMContentLoaded so flip/shuffle/known actions can refresh the card.
+  window.AppUI = Object.freeze({ renderCard });
+
   function changeCard(step) {
     if (!state.cards.length) return;
     state.currentIndex = (state.currentIndex + step + state.cards.length) % state.cards.length;

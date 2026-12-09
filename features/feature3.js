@@ -12,7 +12,7 @@ window.KnownFeature = {
     state.knownByTopic[topicKey].add(card.id);
     if (topicKey === state.topicKey) state.knownWords = state.knownByTopic[topicKey];
     AppPersistence.save();
-    window.renderCard();
+    window.AppUI.renderCard();
   },
   resetCurrentTopic() {
     const state = window.AppState;
@@ -21,6 +21,6 @@ window.KnownFeature = {
     state.knownByTopic[topicKey] = new Set();
     state.knownWords = state.knownByTopic[topicKey];
     AppPersistence.save();
-    window.renderCard();
+    window.AppUI.renderCard();
   }
 };

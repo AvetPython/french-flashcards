@@ -10,6 +10,6 @@ window.ShuffleFeature = {
     state.currentIndex = 0;
     state.isFlipped = false;
     state.shownAt = Date.now();
-    window.renderCard();
+    window.AppUI.renderCard();
   }
 };

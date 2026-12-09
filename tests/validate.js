@@ -10,6 +10,18 @@ for (const file of files) {
 }
 console.log(`PASS: syntax checked ${files.length} JavaScript files`);
 
+const appSource = fs.readFileSync(path.join(root, "js/app.js"), "utf8");
+if (!appSource.includes('window.AppUI = Object.freeze({ renderCard })')) {
+  throw new Error("The app does not expose the shared card renderer");
+}
+for (const featureFile of ["features/feature1.js", "features/feature2.js", "features/feature3.js"]) {
+  const source = fs.readFileSync(path.join(root, featureFile), "utf8");
+  if (!source.includes("window.AppUI.renderCard()")) {
+    throw new Error(`${featureFile} does not use the shared renderer`);
+  }
+}
+console.log("PASS: flip, shuffle and known-word features use the shared card renderer");
+
 const storage = new Map();
 const context = vm.createContext({
   window: {},
